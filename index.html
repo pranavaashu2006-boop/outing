@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Gayatri</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(-45deg,#ff758c,#ff7eb3,#6a11cb,#2575fc);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+color:white;
+}
+
+.card{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:15px;
+width:420px;
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+button{
+padding:12px 26px;
+margin:10px;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+background:white;
+color:black;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#noBtn{
+position:absolute;
+}
+
+#screen2{
+display:none;
+font-size:34px;
+font-weight:500;
+}
+
+#typing{
+max-width:600px;
+line-height:1.6;
+}
+
+.glow{
+color:#ffd1e8;
+text-shadow:0 0 10px #ff7eb3,0 0 20px #ff7eb3;
+}
+
+.hearts{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:24px;
+animation:float 6s linear infinite;
+opacity:0.9;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="screen" id="screen1">
+
+<div class="card">
+
+<h2 id="questionTyping"></h2>
+
+<p>Would you like to go out with me for a small outing?</p>
+
+<button onclick="showNext()">Yes</button>
+<button id="noBtn">Matttt krr Ladliiii</button>
+
+</div>
+
+</div>
+
+
+<div class="screen" id="screen2">
+
+<div id="typing"></div>
+
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c6c1e4c8e.mp3">
+</audio>
+
+
+<script>
+
+const question="I wanted to ask you something...";
+let qi=0;
+
+function typeQuestion(){
+
+let q=document.getElementById("questionTyping");
+
+if(qi<question.length){
+q.innerHTML+=question.charAt(qi);
+qi++;
+setTimeout(typeQuestion,60);
+}
+
+}
+
+typeQuestion();
+
+
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+
+let x=Math.random()*(window.innerWidth-100);
+let y=Math.random()*(window.innerHeight-50);
+
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+
+});
+
+
+function showNext(){
+
+document.getElementById("screen1").style.display="none";
+document.getElementById("screen2").style.display="flex";
+
+startTyping();
+explodeHearts();
+
+document.getElementById("music").play();
+
+}
+
+
+const message=' गायत्री तू हो बोललीस kyaaaaaaaaaa batttttttt heeeeeee Thankuuuuuuuuuu 🧿';
+
+let i=0;
+
+function startTyping(){
+
+let typing=document.getElementById("typing");
+
+function type(){
+
+if(i<message.length){
+
+typing.innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(type,70);
+
+}
+
+}
+
+type();
+
+}
+
+
+
+const heartsContainer=document.getElementById("hearts");
+
+const emojis=["❤️","💕","🤍"];
+
+function createHeart(){
+
+const heart=document.createElement("div");
+heart.classList.add("heart");
+
+heart.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.style.left=Math.random()*100+"%";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+heartsContainer.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(createHeart,400);
+
+
+
+function explodeHearts(){
+
+for(let i=0;i<40;i++){
+
+setTimeout(createHeart,i*50);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
